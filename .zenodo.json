@@ -1,0 +1,23 @@
+{
+  "title": "FLOAT: Field and Laboratory Offline Archaeobotany Toolkit. Archaeobotanical data from the sample to QGIS",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Minervini, Ignazio",
+      "affiliation": "Universitat Pompeu Fabra",
+      "orcid": "0009-0003-8064-1659"
+    }
+  ],
+  "description": "<p>FLOAT (Field and Laboratory Offline Archaeobotany Toolkit) is the toolkit used at CASEs (Universitat Pompeu Fabra) to record archaeobotanical samples in the field and in the laboratory and to see the results in QGIS without typing anything twice. Its form, FLOAT.html, is a single-file, offline HTML application: samples, flotation, current vegetation, weights and counts per fraction, radiocarbon dates, sub-sampling and the order in which fragments are drawn, the state of each sample and the inventory of the boxes are written as R-ready CSV files in one folder per site. The same form adds new sites, trenches, stratigraphic units and contexts to the database tables and computes the tables of finds from the determinations made in AnthracoForm (https://doi.org/10.5281/zenodo.20487673); a QGIS project reads those tables.</p><p>The release is a complete, empty data folder: the form, the database tables with no rows, the QGIS project, AnthracoForm, and the data dictionary. Pre-release.</p><p>Changes in each release: see FLOAT/CHANGELOG.md.</p>",
+  "license": "MIT",
+  "keywords": [
+    "archaeobotany",
+    "anthracology",
+    "field recording",
+    "flotation",
+    "sampling",
+    "QGIS",
+    "data format"
+  ],
+  "access_right": "open"
+}
