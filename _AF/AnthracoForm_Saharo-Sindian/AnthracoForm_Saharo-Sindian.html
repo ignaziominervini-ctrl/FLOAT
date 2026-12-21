@@ -19,7 +19,7 @@
      ============================================================ -->
 <title>AnthracoForm – Saharo-Sindian (Sindh)</title>
 <script>
-// AnthracoForm – Saharo-Sindian (Sindh) module, v1.13 (version history: CHANGELOG.md)
+// AnthracoForm – Saharo-Sindian (Sindh) module, v1.16 (version history: CHANGELOG.md)
 const REGION={
   name:'Saharo-Sindian (Sindh)',
   woodType:'a', // wood type of a new record: 'a' angiosperm, 'g' gymnosperm
@@ -237,7 +237,8 @@ header{background:var(--s1);border-bottom:1px solid var(--border2);padding:6px 1
 
 /* FILE BAR */
 #file-bar{background:var(--s3);border-bottom:1px solid var(--border2);padding:7px 14px;display:flex;align-items:center;gap:12px;}
-#file-status{font-family:var(--mono);font-size:15.4px;flex:1;min-width:0;}
+#file-status{font-family:var(--mono);font-size:15.4px;flex:1 1 300px;min-width:240px;}
+#file-bar{flex-wrap:wrap;row-gap:6px;}
 #file-bar .btn-file{width:auto;flex:0 0 auto;white-space:nowrap;}
 .fs-none{color:var(--red);}
 .fs-ok{color:var(--green-b);}
@@ -472,6 +473,60 @@ textarea{resize:vertical;}
 /* MODAL RISOLVI */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:400;display:none;align-items:flex-start;justify-content:center;padding-top:80px;}
 .modal-overlay.open{display:flex;}
+/* editable protocol (test 21/12/2026) */
+.pill-opt.off-proto{border-style:dashed;color:var(--orange);}
+.btn-file.proto-custom{border-color:var(--orange);color:var(--orange);background:var(--s2);}
+.proto-modal{width:640px;max-width:94vw;}
+.proto-modal .modal-body{max-height:70vh;overflow-y:auto;font-size:15px;}
+.proto-src{font-family:var(--mono);font-size:13px;padding:6px 9px;border-radius:4px;background:var(--s2);border:1px solid var(--border2);margin-bottom:10px;}
+.proto-row{display:grid;grid-template-columns:190px 1fr;gap:6px 10px;align-items:center;margin-bottom:9px;}
+.proto-row>label{font-family:var(--mono);font-size:13px;color:var(--text-d);}
+.proto-row input[type=text],.proto-row input[type=number]{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:4px;color:var(--text-b);font-family:var(--mono);font-size:15px;padding:4px 7px;}
+.proto-row input:disabled{opacity:.75;}
+.proto-prev{grid-column:2;font-family:var(--mono);font-size:12.6px;color:var(--text-d);}
+.proto-chk{display:flex;flex-wrap:wrap;gap:4px 12px;}
+.proto-chk label{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:14px;cursor:pointer;}
+.proto-chk input{width:auto;}
+.proto-note{font-size:13px;color:var(--text-d);line-height:1.45;margin-top:6px;}
+.proto-err{color:var(--red);font-family:var(--mono);font-size:13px;min-height:1em;}
+.proto-modal .modal-foot{flex-wrap:wrap;}
+.proto-use{border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.proto-use button{width:auto;flex:1;border:none;border-radius:0;background:var(--s2);padding:6px 10px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--text-d);}
+.proto-use button.on{background:var(--acc);color:var(--on-acc);}
+.proto-use button.empty{font-weight:500;font-style:italic;}
+.proto-use button+button{border-left:1px solid var(--border);}
+#proto-overlay,#proto-ask-overlay{z-index:1001!important;}
+#welcome-overlay{padding:10px;}
+.welcome-modal{max-width:680px;max-height:calc(100vh - 20px);display:flex;flex-direction:column;}
+.welcome-modal .welcome-head{padding:10px 22px;flex-shrink:0;}
+.welcome-modal .welcome-title{font-size:18.2px;margin-bottom:1px;}
+.welcome-modal .welcome-sub{font-size:12.6px;}
+.ln-body{padding:6px 22px 2px;overflow-y:auto;flex:1 1 auto;min-height:0;}
+.ln-body p.ln-intro{font-size:14px;color:var(--text-d);margin:0;line-height:1.4;}
+.ln-step{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--border2);}
+.ln-n{width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--on-acc);font-family:var(--mono);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ln-c{flex:1;min-width:0;}
+.ln-h{font-family:var(--mono);font-weight:700;font-size:15.4px;color:var(--text-b);margin-bottom:4px;}
+.ln-opt{font-weight:500;font-size:12.6px;color:var(--text-d);margin-left:4px;}
+.ln-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+.ln-row .btn-file{width:auto;padding:3px 10px;}
+.ln-st{font-family:var(--mono);font-size:13.3px;color:var(--text-d);}
+.ln-st.ok{color:var(--acc);font-weight:700;}
+.ln-hint{font-size:13px;color:var(--text-d);line-height:1.4;}
+.ln-proto{display:flex;flex-wrap:wrap;margin-bottom:4px;}
+.ln-proto button{padding:4px 8px;font-size:13.3px;}
+.ln-proto button.ln-edit{flex:0 0 auto;font-weight:600;}
+.ln-msg{position:relative;padding:8px 26px 2px 0;}
+.welcome-body.ln-body .ln-msg p{font-size:15.4px;line-height:1.5;margin:0 0 6px;}
+.welcome-body.ln-body .ln-msg p.tagline{font-size:14.7px;margin:0 0 6px;}
+.welcome-body.ln-body .ln-msg p.help-note{font-size:13.3px;line-height:1.45;margin:4px 0 4px;padding:6px 10px;}
+.ln-hide{position:absolute;right:0;top:6px;width:auto;padding:0 5px;border:none;background:none;color:var(--text-d);font-size:16px;cursor:pointer;line-height:1.2;}
+.ln-hide:hover{color:var(--text-b);}
+.welcome-modal .welcome-foot{padding:8px 22px 12px;flex-shrink:0;}
+.welcome-modal .welcome-btn{padding:7px 18px;}
+.welcome-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.proto-modal .modal-foot button{width:auto;}
+
 .modal{background:var(--s1);border:1px solid var(--border);border-radius:8px;width:520px;box-shadow:0 12px 40px rgba(0,0,0,.5);}
 .modal-head{padding:11px 16px;border-bottom:1px solid var(--border2);display:flex;align-items:center;justify-content:space-between;}
 .modal-title{font-family:var(--mono);font-size:16.8px;font-weight:700;color:var(--text-b);}
@@ -523,7 +578,7 @@ textarea{resize:vertical;}
 .photo-names span.nm.miss{color:var(--red);}
 .photo-names span.x{cursor:pointer;color:var(--text-d);padding:0 3px;}
 .photo-names span.x:hover{color:var(--red);}
-#btn-photo-dir.on,#btn-data-dir.on{background:var(--acc-bg);border-color:var(--acc-br);color:var(--acc);}
+#btn-photo-dir.on,#btn-ref-dir.on,#btn-data-dir.on{background:var(--acc-bg);border-color:var(--acc-br);color:var(--acc);}
 #data-site{background:var(--s2);border:1px solid var(--acc-br);border-radius:4px;color:var(--acc);font-family:var(--mono);font-size:15.4px;font-weight:600;padding:4px 6px;cursor:pointer;}
 
 
@@ -950,7 +1005,7 @@ body{font-variant-numeric:tabular-nums;}
 .cmp-sec-badge.trv,.cmp-sec-badge.tan,.cmp-sec-badge.rad{background:var(--s1);box-shadow:inset 0 0 0 1px currentColor;}
 /* coloured text on a coloured band: a plain ground under it */
 .btn-file,.h-mode.new,.h-mode.edit,.h-btn-del{background:var(--s1);}
-#btn-photo-dir.on,#btn-data-dir.on{background:var(--s1);border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc);}
+#btn-photo-dir.on,#btn-ref-dir.on,#btn-data-dir.on{background:var(--s1);border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc);}
 /* a section not yet observed is dimmed in the standard vision; in the other visions it keeps its full contrast and has a dashed frame instead */
 body.sun .card.sec-card.sec-off .dlist,body.cb .card.sec-card.sec-off .dlist{opacity:1;}
 body.sun .card.sec-card.sec-off,body.cb .card.sec-card.sec-off{border-style:dashed;border-width:2px;}
@@ -1111,18 +1166,33 @@ body.sun .tm-b,body.sun .tm-tax{border-width:2px;}
 <div class="welcome-overlay" id="welcome-overlay">
   <div class="welcome-modal">
     <div class="welcome-head">
-      <div class="welcome-title">Welcome to AnthracoForm</div>
+      <div class="welcome-title">AnthracoForm <span id="ln-region" style="font-weight:500;color:var(--text-d)"></span></div>
       <div class="welcome-sub">CASEs · Culture, Archaeology and Socio-Ecological Dynamics Research Group</div>
     </div>
-    <div class="welcome-body">
-      <p>This tool was created to <em>speed up</em> the recording of anthracological determinations.</p>
-      <p>But <strong>nothing</strong> replaces the study of manuals, reference atlases, and the beautiful hours spent at the microscope.</p>
-      <p class="tagline">The tool is an aid, not a shortcut; the eye, patience, and knowledge of the manuals remain irreplaceable.</p>
-      <p class="help-note">💡 AnthracoForm is meant for students and professionals alike. When the mouse rests on a field, a button or an IAWA feature, a short explanation appears. When you no longer need them, switch them off with <b>💡 Help</b> in the file bar.</p>
+    <div class="welcome-body ln-body">
+      <p class="ln-intro">Three steps, then the form. Everything stays on this computer.</p>
+      <div id="ln-steps">
+        <div class="ln-step"><div class="ln-n">1</div><div class="ln-c"><div class="ln-h">Data</div>
+          <div class="ln-row"><button class="btn-file" id="ln-new" onclick="newCsvFile()">New CSV</button><button class="btn-file" id="ln-open" onclick="lnOpenCsv()">Open CSV</button><span id="ln-data-st"></span></div>
+          <div class="ln-row"><button class="btn-file" id="ln-data" onclick="remPick('data',event)">📁 Data folder</button><select id="ln-site" style="display:none" onchange="dataOpenSite(this.value,true)" title="Site: opens SITE/SITE_determinations.csv in the data folder"></select><span id="ln-dir-st"></span></div>
+          <div class="ln-hint">A new file, or one already started: it brings its own protocol. Or the data folder of FLOAT (📁) and a site: its SITE_determinations.csv opens.</div></div></div>
+        <div class="ln-step"><div class="ln-n">2</div><div class="ln-c"><div class="ln-h">Protocol</div>
+          <div class="proto-use ln-proto" id="ln-proto"></div>
+          <div class="ln-hint" id="ln-proto-st"></div></div></div>
+        <div class="ln-step"><div class="ln-n">3</div><div class="ln-c"><div class="ln-h">Photos <span class="ln-opt">optional</span></div>
+          <div class="ln-row"><button class="btn-file" id="ln-ref" onclick="remPick('ref',event)">🖼 Ref photos</button><span id="ln-ref-st"></span></div>
+          <div class="ln-row"><button class="btn-file" id="ln-photo" onclick="remPick('photo',event)">📷 Charcoal photos</button><span id="ln-photo-st"></span></div>
+          <div class="ln-hint">Reference collection (Genus_species_TRV_01.jpg) and photographs of the fragments; the browser remembers both folders.</div></div></div>
+      </div>
+      <div class="ln-msg" id="ln-tag"><button class="ln-hide" onclick="lnHideTag()" title="Don't show this message again" aria-label="Don't show this message again">×</button>
+        <p>This tool was created to <em>speed up</em> the recording of anthracological determinations.</p>
+        <p>But <strong>nothing</strong> replaces the study of manuals, reference atlases, and the beautiful hours spent at the microscope.</p>
+        <p class="tagline">The tool is an aid, not a shortcut; the eye, patience, and knowledge of the manuals remain irreplaceable.</p>
+        <p class="help-note">💡 AnthracoForm is meant for students and professionals alike. When the mouse rests on a field, a button or an IAWA feature, a short explanation appears. When you no longer need them, switch them off with <b>💡 Help</b> in the file bar.</p>
+      </div>
     </div>
     <div class="welcome-foot">
-      <label><input type="checkbox" id="welcome-dontshow"> don't show again on startup</label>
-      <button class="welcome-btn" onclick="closeWelcome()">Let's start →</button>
+      <button class="welcome-btn" id="ln-go" onclick="lnGo()">Open the form →</button>
     </div>
   </div>
 </div>
@@ -1132,7 +1202,7 @@ body.sun .tm-b,body.sun .tm-tax{border-width:2px;}
     <span class="h-cases-name">CASEs</span>
     <span class="h-cases-sub">Culture, Archaeology and Socio-Ecological Dynamics Research Group</span>
   </div>
-    <div class="h-title" id="h-title">AnthracoForm</div>
+    <div class="h-title" id="h-title" onclick="lnShow()" style="cursor:pointer" title="Start screen: data, protocol, photos">AnthracoForm</div>
 
   <!-- NAV WIDGET STICKY -->
   <div class="h-nav">
@@ -1162,14 +1232,16 @@ body.sun .tm-b,body.sun .tm-tax{border-width:2px;}
 <!-- FILE BAR -->
 <div id="file-bar">
   <div id="file-status"><span class="fs-none">No file open — click "Open CSV" or "New CSV"</span></div>
-  <button class="btn-file" id="btn-connect" onclick="selectFolder()" title="Open an existing CSV file">Open CSV</button>
   <button class="btn-file" id="btn-new" onclick="newCsvFile()" title="Create a new CSV file">New CSV</button>
+  <button class="btn-file" id="btn-connect" onclick="selectFolder()" title="Open an existing CSV file">Open CSV</button>
   <button class="btn-file" id="btn-reload" onclick="reloadCSV()" style="display:none;border-color:var(--blue-br);color:var(--blue);">⟳ Reload CSV</button>
-  <button class="btn-file" id="btn-photo-dir" onclick="remPick('photo')" style="display:none">📷 Photo folder</button>
-  <button class="btn-file" id="btn-data-dir" onclick="remPick('data')" style="display:none">📁 Data folder</button>
+  <button class="btn-file" id="btn-ref-dir" onclick="remPick('ref',event)" style="display:none">🖼 Ref photos</button>
+  <button class="btn-file" id="btn-photo-dir" onclick="remPick('photo',event)" style="display:none">📷 Charcoal photos</button>
+  <button class="btn-file" id="btn-data-dir" onclick="remPick('data',event)" style="display:none">📁 Data folder</button>
   <select id="data-site" style="display:none" onchange="dataOpenSite(this.value,true)" title="Site: opens SITE/SITE_determinations.csv in the data folder"></select>
   <button class="btn-file" id="btn-open" onclick="document.getElementById('csv-open-input').click()" style="display:none">Open CSV</button>
   <input type="file" id="csv-open-input" accept=".csv,text/csv" style="display:none" onchange="openCSVFile(this)">
+  <button class="btn-file" id="btn-protocol" onclick="openProtoModal()" title="Protocol: sieves, channels, saturation steps and stop rule">⚙ Protocol</button>
   <span class="warn-nofsa" id="warn-nofsa" style="display:none">⚠ Save with "Download CSV"</span>
   <div style="display:flex;align-items:center;gap:5px;margin-left:auto;">
     <button class="h-btn-help" id="look-btn" onclick="lookPanel()" aria-haspopup="dialog" aria-expanded="false" title="Vision, colours and font">Aa</button>
@@ -1281,11 +1353,11 @@ body.sun .tm-b,body.sun .tm-tax{border-width:2px;}
       </div>
       <div class="pill-block">
       <div class="pill-group">
-        <span class="pill-lbl">FRACTION</span>
+        <span class="pill-lbl">FRACTION</span><span id="fraction-pills" style="display:contents">
         <div class="pill-opt" data-group="fraction" data-value="gt4" onclick="setPill('fraction','gt4')">&gt;4</div>
 		<div class="pill-opt" data-group="fraction" data-value="4to2" onclick="setPill('fraction','4to2')">4–2</div>
 		<div class="pill-opt" data-group="fraction" data-value="2to1" onclick="setPill('fraction','2to1')">2–1</div>
-		<div class="pill-opt" data-group="fraction" data-value="1to05" onclick="setPill('fraction','1to05')">1–0.5</div>
+		<div class="pill-opt" data-group="fraction" data-value="1to05" onclick="setPill('fraction','1to05')">1–0.5</div></span>
       </div>
       <div class="pill-group">
         <span class="pill-lbl">FRACTURE TYPE</span>
@@ -1484,6 +1556,24 @@ body.sun .tm-b,body.sun .tm-tax{border-width:2px;}
     </div>
   </div>
 
+</div>
+<!-- MODAL PROTOCOL (test 21/12/2026) -->
+<div class="modal-overlay" id="proto-overlay" onclick="if(event.target===this)closeProtoModal()">
+  <div class="modal proto-modal">
+    <div class="modal-head">
+      <span class="modal-title">Protocol</span>
+      <button class="modal-close-btn" onclick="closeProtoModal()">✕</button>
+    </div>
+    <div class="modal-body" id="proto-body"></div>
+    <div class="modal-foot" id="proto-foot"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="proto-ask-overlay" style="z-index:450">
+  <div class="modal proto-modal">
+    <div class="modal-head"><span class="modal-title">Protocol of this file</span></div>
+    <div class="modal-body" id="proto-ask-body"></div>
+    <div class="modal-foot" id="proto-ask-foot"></div>
+  </div>
 </div>
 <!-- MODAL SATURATION CURVE -->
 <div class="modal-overlay" id="sat-overlay" onclick="if(event.target===this)closeSatModal()">
@@ -1913,7 +2003,8 @@ const CSV_COLS=['id_det','site_code','id_samp','trench','su','context','channel'
   'trv_view','tan_view','rad_view','photo_done','photo_todo',
   ...ALL_IAWA_CODES.map(c=>`iawa_${c}`),
   'note','operator','microscope','magnification','date',
-  'photo_trv','photo_tan','photo_rad'];
+  'photo_trv','photo_tan','photo_rad',
+  'protocol'];   // 21/12/2026: protocol of the record (see PROTOCOL)
 
 // ============================================================
 // STATO
@@ -1947,6 +2038,8 @@ function setPill(group,value){
 
 function loadPills(group,value){
   pillValues[group]=value||'';
+  if(group==='fraction') protoFracPills();
+  if(group==='hflf') protoChannelVis();
   document.querySelectorAll(`.pill-opt[data-group="${group}"]`).forEach(el=>{
     el.classList.toggle('on',el.getAttribute('data-value')===(value||''));
   });
@@ -2103,6 +2196,8 @@ window.addEventListener('beforeunload',function(e){
 });
 
 function onFileReady(){
+  protoFromFile();   // 21/12/2026: the protocols saved in the file
+  lnRefresh();
   const cnt=document.getElementById('h-record-count');
   if(cnt) cnt.textContent=records.length;
   const lastId=records.length>0?Math.max(...records.map(r=>parseInt(r.id_det)||0)):0;
@@ -2493,6 +2588,7 @@ function getFormData(){
     context:document.getElementById('context').value,
     channel:pillValues.hflf,
     fraction:pillValues.fraction,
+    protocol:protoForRecord(),
     fracture_type:pillValues.fracture_type,
     fragility:pillValues.fragility,
     wood_type:currentWoodType,
@@ -2785,8 +2881,8 @@ async function saveRecord(){
 // ============================================================
 // CAMPI OBBLIGATORI: vuoti = casella rossa al salvataggio e all'apertura di un record; il record non si salva finché mancano
 // ============================================================
-const REQ_FIELDS=['id_samp','site_code','su','wood_type','channel','fraction','fracture_type','family','eco'];
-const REQ_PILL={wood_type:'wood_type',channel:'hflf',fraction:'fraction',fracture_type:'fracture_type'};
+let REQ_FIELDS=['id_samp','site_code','su','wood_type','channel','fraction','fracture_type','family','eco'];   // from the active protocol (applyProtocol)
+const REQ_PILL={wood_type:'wood_type',channel:'hflf',fraction:'fraction',fracture_type:'fracture_type',fragility:'fragility'};
 function reqEl(k){
   if(REQ_PILL[k]){const p=document.querySelector(`.pill-opt[data-group="${REQ_PILL[k]}"]`);return p?p.closest('.pill-group'):null;}
   return document.getElementById(k);
@@ -3085,12 +3181,39 @@ async function phIndex(site){
   }catch(e){}
   s.pixt=Date.now();return s.pix={by,n,odd};
 }
-// the photos of a record, one section: those written in the file, then those recognised by name
+// 19/12/2026: the same index for the 📷 photo folder (two levels of sub-folders), for a CSV opened by hand and for a site
+// without its own folder photos. There a name that begins with a site code (MGL_SU11_…) is only for the records of that site.
+const PH_MAX=20000,PH_NOSITE=/^(SU.*|TRV|TAN|RAD|ID\d*|HC|HF|LF|DS|STR|C14|VOL|AC|IMG|DSC|DSCN|PHOTO|FOTO|IMAGE)$/i;
+const phSite=f=>{const t=String(f).split(/[_ -]/)[0];return /^[A-Za-z][A-Za-z0-9]{1,11}$/.test(t)&&!PH_NOSITE.test(t)?t.toUpperCase():'';};
+const PHC={pix:null,t:0,h:null};
+async function phCommon(){
+  const R=REM.photo;if(!R.on||!R.h){PHC.pix=null;PHC.h=null;return null;}
+  if(PHC.pix&&PHC.h===R.h&&Date.now()-PHC.t<4000) return PHC.pix;
+  const by=new Map(),odd=[];let n=0,cut=false;
+  try{
+    const walk=async(dir,pre,depth)=>{for await(const [f,h] of dir.entries()){
+      if(n>=PH_MAX){cut=true;return;}
+      if(f.startsWith('.')||f.startsWith('~$')) continue;
+      if(h.kind==='directory'){if(depth<2) await walk(h,pre+f+'/',depth+1);continue;}
+      if(!REF_IMG.test(f)) continue;n++;
+      const m=PH_NAME.exec(f.replace(/\.[^.]+$/,''));if(!m){if(phSite(f)) odd.push({name:pre+f,site:phSite(f)});continue;}
+      const u=PH_SU.exec(f),id=m[2],o=by.get(id)||{trv:[],tan:[],rad:[]};o[m[1].toLowerCase()].push({name:pre+f,su:u?phSu(u[1]):'',site:phSite(f)});by.set(id,o);
+    }};
+    await walk(R.h,'',0);
+    by.forEach(o=>Object.values(o).forEach(L=>L.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))));
+  }catch(e){}
+  PHC.t=Date.now();PHC.h=R.h;return PHC.pix={by,n,odd,cut};
+}
+// the photos of a record, one section: those written in the file, then those recognised by name (folder photos of the site, then 📷)
 function phList(r,s,site){
   const W=String(r['photo_'+s]||'').split(';').map(x=>x.trim()).filter(Boolean),S=dataSites.find(x=>x.site===(site||dataSite));
-  const o=S&&S.pix&&S.pix.by.get(String(r.id_det||'').trim());if(!o) return W;
-  const su=phSu(r.su),b=new Set(W.map(x=>x.split('/').pop().toLowerCase()));
-  return W.concat(o[s].filter(p=>(!p.su||!su||p.su===su)&&!b.has(p.name.split('/').pop().toLowerCase())).map(p=>p.name));
+  const id=String(r.id_det||'').trim(),o=S&&S.pix&&S.pix.by.get(id),c=REM.photo.on&&PHC.pix&&PHC.pix.by.get(id);
+  if(!o&&!c) return W;
+  const su=phSu(r.su),b=new Set(W.map(x=>x.split('/').pop().toLowerCase())),out=W.slice();
+  const take=(L,ok)=>L.forEach(p=>{const k=p.name.split('/').pop().toLowerCase();if((!p.su||!su||p.su===su)&&(!ok||ok(p))&&!b.has(k)){b.add(k);out.push(p.name);}});
+  if(o) take(o[s]);
+  if(c){const rs=String(r.site_code||site||dataSite||'').trim().toUpperCase();take(c[s],p=>!p.site||!rs||p.site===rs);}
+  return out;
 }
 async function photoIn(d,name){
   const parts=name.split('/');
@@ -3111,7 +3234,8 @@ async function loadPhotosFromDir(){
   if(typeof refSoon==='function'&&spOn!==REM.photo.h){spOn=REM.photo.h;SP.found.clear();refSoon();}   // photo folder connected or changed
   const at=currentIndex,rec=at>=0?records[at]:null,sp=await sitePhotos(dataSite);
   if(!REM.photo.on&&!sp) return;
-  if(rec&&await phIndex(dataSite)&&currentIndex===at) for(const s of ['trv','tan','rad']){
+  const ix=await phIndex(dataSite),px=await phCommon();
+  if(rec&&(ix||px)&&currentIndex===at) for(const s of ['trv','tan','rad']){
     const L=photoData[s],have=new Set(L.map(p=>p.name));
     if(String(rec['photo_'+s]||'').split(';').map(x=>x.trim()).filter(Boolean).join('; ')!==L.filter(p=>!p.auto).map(p=>p.name).join('; ')) continue;   // changed by hand in the meantime
     phList(rec,s).forEach(n=>{if(!have.has(n)) L.push({name:n,dataUrl:null,auto:true});});
@@ -3133,22 +3257,32 @@ function photoIdb(mode,fn){return new Promise((ok,ko)=>{const rq=indexedDB.open(
 // permesso è già concesso (in Chrome/Edge si può scegliere «Consenti a ogni visita»); altrimenti il browser lo chiede
 // al primo clic sulla pagina. I pulsanti servono solo a sceglierle la prima volta o a cambiarle.
 const REM={
-  data:{key:'dataDir',mode:'readwrite',btn:'btn-data-dir',label:'📁',none:'📁 Data folder',h:null,on:false,onOn:()=>dataOn(),alt:()=>floatRoot(),
-    tip:'Data folder: one subfolder per site, with the file SITE/SITE_determinations.csv. It connects automatically; click to choose or change it'},
-  photo:{key:'photoDir',mode:'read',btn:'btn-photo-dir',label:'📷',none:'📷 Photo folder',h:null,on:false,onOn:()=>loadPhotosFromDir(),
-    tip:'Folder of the photographs, the same for the whole project. It connects automatically; click to choose or change it'},
+  data:{key:'dataDir',mode:'readwrite',btn:'btn-data-dir',label:'📁',none:'📁 Data folder',h:null,on:false,onOn:()=>dataOn(),alt:()=>floatRoot(),off:()=>dataOff(),
+    tip:'Data folder: one subfolder per site, with the file SITE/SITE_determinations.csv. It connects automatically; click to choose or change it, Alt+click to forget it'},
+  photo:{key:'photoDir',mode:'read',btn:'btn-photo-dir',label:'📷',none:'📷 Charcoal photos',h:null,on:false,onOn:()=>loadPhotosFromDir(),off:()=>{SP.found.clear();refRescan();},
+    tip:'Charcoal photos: the photographs of the fragments (the charcoal of the sites), wherever they are kept. It connects automatically; click to choose or change it, Alt+click to forget it'},
+  // 19/12/2026: the folder of the reference collection can be connected on its own, wherever it is (before, only inside the data folder)
+  ref:{key:'refDir',mode:'read',btn:'btn-ref-dir',label:'🖼',none:'🖼 Ref photos',h:null,on:false,onOn:()=>refRescan(),off:()=>refRescan(),
+    tip:'Ref photos: the folder of the photographs of the reference collection of modern woods, files named Genus_species_TRV_01.jpg (TRV, TAN, RAD). It connects automatically; click to choose or change it, Alt+click to forget it'},
 };
 function remUpdate(k){
   const r=REM[k],b=document.getElementById(r.btn);if(!b) return;
   b.classList.toggle('on',r.on);
-  b.textContent=r.on?`${r.label} ${r.h.name}`:r.h?`${r.label} ${r.h.name} (${r.gone?'not found':'not connected'})`:r.none;
-  b.title=r.tip;
+  b.textContent=r.on?`${r.none} ✓`:r.h?`${r.none} (${r.gone?'not found':'click to connect'})`:r.none;
+  b.title=(r.h?`Folder: ${r.h.name}${r.on?'':r.gone?' (not found)':' (not connected)'}. `:'No folder chosen. ')+r.tip;
+  if(typeof lnRefresh==='function') lnRefresh();
 }
-async function remPick(k){
+async function remPick(k,ev){
   const r=REM[k];
+  if(ev&&ev.altKey&&r.off){   // Alt+click: the folder is forgotten (the photos are then looked for where they were before)
+    if(!r.h) return;
+    const old=r.h.name;r.h=null;r.on=false;r.asked=false;r.gone=false;
+    try{await photoIdb('readwrite',st=>st.delete(r.key));}catch(e){}
+    remUpdate(k);await r.off();showToast(`${r.label} ${old}: folder forgotten`);return;
+  }
   try{
     const h=await window.showDirectoryPicker({id:'af-'+k,mode:r.mode});
-    r.h=h;r.on=true;
+    r.h=h;r.on=true;r.gone=false;
     try{await photoIdb('readwrite',st=>st.put(h,r.key));}catch(e){}
     remUpdate(k);await r.onOn();showToast(`${r.label} ${h.name} connected`);
   }catch(e){if(e.name!=='AbortError') showToast(e.message,true);}
@@ -3157,7 +3291,7 @@ let remArmed=false;
 function remArm(){
   if(remArmed) return;remArmed=true;
   document.addEventListener('pointerdown',async function ask(ev){
-    if(ev.target.closest&&ev.target.closest('#btn-photo-dir,#btn-data-dir')) return;
+    if(ev.target.closest&&ev.target.closest('#btn-photo-dir,#btn-ref-dir,#btn-data-dir,#ln-ref,#ln-photo,#ln-data')) return;
     const k=Object.keys(REM).find(x=>REM[x].h&&!REM[x].on&&!REM[x].asked);
     if(!k){document.removeEventListener('pointerdown',ask,true);remArmed=false;return;}
     REM[k].asked=true;
@@ -3179,6 +3313,8 @@ function remArm(){
 // ---- cartella dati (v1.8): una sottocartella per sito con SITE_determinations.csv ----
 // Con l'indirizzo …html#site=ABC (link di FLOAT) il file del sito si apre da solo; senza, si sceglie dal menu.
 let dataSites=[];
+// 19/12/2026: Alt+click on 📁 forgets the data folder; the file that is open stays open
+function dataOff(){dataSites=[];dataSiteSel();mapReady();return refRescan();}
 function hashSite(){const m=/(?:^|[#&?])site=([^&]+)/.exec(location.hash||location.search);return m?decodeURIComponent(m[1]).trim():'';}
 // la cartella dati già scelta in FLOAT in questo browser (stessa origine): così non si sceglie due volte
 function floatRoot(){return new Promise(ok=>{
@@ -3208,6 +3344,7 @@ function dataSiteSel(){
   const sel=document.getElementById('data-site');if(!sel) return;
   sel.style.display=REM.data.on&&dataSites.length?'inline-block':'none';
   sel.innerHTML=`<option value="">Site…</option>`+dataSites.map(x=>`<option value="${escH(x.site)}"${x.site===dataSite?' selected':''}>${escH(x.site)}</option>`).join('');
+  if(typeof lnRefresh==='function') lnRefresh();
 }
 async function dataReady(){
   try{dataSites=await dataScanSites();}catch(e){dataSites=[];showToast('Data folder: '+e.message,true);}
@@ -3459,7 +3596,7 @@ async function printReport(){
   const photos=[];for(const s of ['trv','tan','rad']) for(const p of photoData[s]) photos.push({dataUrl:await repShrink(p.dataUrl),name:p.name,cap:`<b>${s.toUpperCase()}</b> ${escH(p.name)}`});
   const ph1=photos.length<=9?photos:photos.slice(0,6),phMore=photos.length<=9?[]:photos.slice(6);
   const name=d.undetermined==1?'<span style="color:#b03a2e">Undetermined</span>':d.det?repTaxon(d.det):d.type?`${escH(d.type)} <span style="font-weight:400;color:#6b6a5e">— not yet identified</span>`:'<span style="color:#6b6a5e">Not yet identified</span>';
-  const meta=[['site',d.site_code],['SU',d.su],['context',d.context],['trench',d.trench],['id samp.',d.id_samp],['channel',d.channel],['fraction',d.fraction],['fracture',d.fracture_type],['wood',d.wood_type==='g'?'softwood':'hardwood'],['operator',d.operator],['microscope',d.microscope],['magnif.',d.magnification]];
+  const meta=[['site',d.site_code],['SU',d.su],['context',d.context],['trench',d.trench],['id samp.',d.id_samp],['channel',d.channel],['fraction',d.fraction],['fracture',d.fracture_type],['wood',d.wood_type==='g'?'softwood':'hardwood'],['operator',d.operator],['microscope',d.microscope],['magnif.',d.magnification],['protocol',protoNameOf(d.protocol)]];
   const hd=`<div class="hd"><div><div class="app">AnthracoForm · charcoal record</div><div class="ttl">${name}</div><div class="sub">${[d.family,d.eco].filter(Boolean).map(escH).join(' · ')||'&nbsp;'}${d.type?` · ${escH(d.type)}${d.type_desc?' ('+escH(d.type_desc)+')':''}`:''}${d.type_resolved?` · resolved from ${escH(d.type_resolved)}`:''}</div></div>
 <div class="id">id_det<b>${escH(d.id_det)}</b>${escH(d.date||'')}</div></div>`;
   const body1=`${hd}
@@ -3562,9 +3699,9 @@ async function printAssemblageReport(){
   const tags=`<div class="row3"><div><div class="st">Channels</div><div class="tags">${list(cnt(R,chOf),8)}</div></div><div><div class="st">Fractions</div><div class="tags">${list(cnt(R,r=>r.fraction),6)}</div></div><div><div class="st">Trenches</div><div class="tags">${list(cnt(R,r=>r.trench),8)}</div></div></div>${extra.length?`<div class="note" style="white-space:normal">${extra.join(' · ')} — not counted among the taxa below</div>`:''}`;
   const taxRows=(rows,off)=>rows.map((t,i)=>`<tr><td class="n">${off+i+1}</td><td>${repTaxon(t.name)}${Object.keys(t.rec).length?`<div style="font-size:.8em;color:#8a8878">incl. ${Object.entries(t.rec).map(([k,v])=>`${repTaxon(k)} ${v}`).join(', ')}</div>`:''}</td><td>${escH(t.family||'')}</td><td class="n">${t.n}</td><td class="n">${pc(t.n,nCat)}</td><td style="width:90px"><div class="bar"><i style="width:${(100*t.n/maxN).toFixed(0)}%"></i></div></td><td class="n">${t.ub}/${unitsId.length} · ${pc(t.ub,unitsId.length)}</td></tr>`).join('');
   const taxTab=(rows,off)=>`<div><div class="st">Taxa — identified fragments counted as in the curves (${nCat}) · ubiquity = SU where the taxon occurs / SU with identified fragments</div><table><thead><tr><th style="text-align:right">#</th><th>taxon</th><th>family</th><th style="text-align:right">n</th><th style="text-align:right">%</th><th></th><th style="text-align:right">ubiquity</th></tr></thead><tbody>${rows.length?taxRows(rows,off):'<tr><td colspan="7" class="none">no identified fragments</td></tr>'}</tbody></table></div>`;
-  const tch=chunk(taxa,18,40);
+  const tch=chunk(taxa,17,40);
   let off=0;
-  tch.forEach((rows,i)=>{bodies.push(i?`${head('taxa')}${taxTab(rows,off)}<div style="flex:1"></div>`:`${head('')}${kpi}${tags}${taxTab(rows,off)}<div style="flex:1"></div>`);off+=rows.length;});
+  tch.forEach((rows,i)=>{bodies.push(i?`${head('taxa')}${taxTab(rows,off)}<div style="flex:1"></div>`:`${head('')}${kpi}${tags}${protoRepLine(R)}${taxTab(rows,off)}<div style="flex:1"></div>`);off+=rows.length;});
   // ---- matrice taxa × SU (conteggi): pagine A4 orizzontali, blocchi di SU di uguale larghezza, tutto lo spazio occupato ----
   // ultime colonne e ultime righe: totale della pagina (le SU di questa pagina) e totale assoluto (tutto l'assemblaggio)
   if(taxa.length&&unitsId.length){
@@ -3670,6 +3807,7 @@ ${ecoTab}
     }
   }
   const fn=`report_assemblage_${(sites.join('_')||'all').replace(/[^\w.-]+/g,'_')}.pdf`;
+  bodies.push(`${head('protocol')}${protoRepPage(R)}<div style="flex:1"></div>`);
   repOpen(`assemblage report — ${sites.join(', ')||'all records'}`,fn,repPages(bodies));
 }
 
@@ -3890,7 +4028,7 @@ function isHFLF(r){const c=(r.channel||'').trim().toUpperCase();return c==='HF'|
 // STR e C14 non hanno curva e non compaiono nello specchietto.
 // Soglie sui frammenti della curva: 100 = minimo per contesti poveri; 200–400 come in
 // Kabukcu & Chabal 2021 (200–300 contesti ricchi/tropicali, 250–400 temperati).
-const SAT_STEPS=[100,200,250,300,400];
+let SAT_STEPS=[100,200,250,300,400];   // from the active protocol (applyProtocol)
 // Una sola funzione per tutte le curve. seed = taxa già noti (CDC: taxa HF+LF della US).
 // Numero di taxa distinti di un insieme di determinazioni. Una determinazione di genere («Tamarix sp.») non è un taxon in più
 // quando nello stesso insieme c'è già una specie dello stesso genere («Tamarix aphylla»): in quel caso è assorbita.
@@ -3911,14 +4049,16 @@ function buildCurve(recs,seed){
     n=n2;
     points.push({x:i+1,y:n,det,isNew,id_det:r.id_det});
   });
-  return{points,total:onCurve.length,excluded:recs.length-onCurve.length,taxa:n,newCount};
+  const lastNew=points.reduce((a,p)=>p.isNew?p.x:a,0);
+  return{points,total:onCurve.length,excluded:recs.length-onCurve.length,taxa:n,newCount,flatRun:onCurve.length-lastNew};
 }
 function stepInfo(n){
   const done=SAT_STEPS.filter(m=>n>=m),next=SAT_STEPS.find(m=>n<m);
   return (done.length?`<span style="color:var(--acc);font-weight:700">✓ step ${done[done.length-1]}</span>`:'')
     +(next?`<span style="color:${done.length?'var(--text-d)':'var(--orange)'}">next step: ${next}</span>`:'');
 }
-function excludedInfo(d){return `<span>not on the curve (indet., /, cf. Genus): <b>${d.excluded}</b></span>`;}
+function excludedInfo(d){return excludedInfo0(d)+protoFlatInfo(d);}
+function excludedInfo0(d){return `<span>not on the curve (indet., /, cf. Genus): <b>${d.excluded}</b></span>`;}
 // linee tratteggiate alle soglie raggiunte (asse x = frammenti della curva)
 function stepLines(sx,maxX,mt,ph,font){
   let s='';
@@ -3961,6 +4101,7 @@ function updateSatPanel(){
   document.getElementById('sp-note').innerHTML=!dk||!nk?'Saturation curves start with the first identified fragment (indet., / and cf. Genus are not counted; Genus cf. species counts as Genus sp.).'
     :nx?`<b>${['HF+LF','DS','HC'][k]}</b>: ${nk} fragments on the curve, <b>${nx-nk}</b> to step ${nx}. Click the curve to open it.`
     :`<b>${['HF+LF','DS','HC'][k]}</b>: ${nk} fragments, all steps reached.`;
+  if(dk&&nk) document.getElementById('sp-note').innerHTML+=protoStopNote(dk);
   drawSpCurve(rows[k][1],['HF+LF',  'DS (CDC)','HC (TDC)'][k],k===2?`site ${site||'—'}`:(su?unitLabel(su):'SU —'),k===1&&rows[1][1]?rows[1][1].seedSize:0);
 }
 let spCurveKind=0;
@@ -5253,7 +5394,394 @@ window.addEventListener('keydown',e=>{
 // ============================================================
 // INIT
 // ============================================================
+// ============================================================
+// PROTOCOL — editable parameters (v1.15, 21/12/2026)
+// The AnthracoForm protocol (S3) is the default and cannot be changed. Beside it there are three custom protocols
+// (Custom 1–3), changed in the window ⚙ Protocol: every valid change is applied to the form at once and kept in the
+// browser. Every record is saved with the protocol in use (last column of the CSV, «protocol»), so the file carries
+// its protocols: opening it, its custom protocols come back into the three places and the protocol of the last record
+// is put in use. Only what the form uses can change: sieves (fractions), channels in use, steps of the saturation
+// curves, stop rule (flat stretch). Fractions are stored as codes built from the sieves.
+// The reports print the protocol(s) of their records, with a summary and the references.
+// ============================================================
+const PROTO_AF_NAME='AnthracoForm protocol';
+const PROTO_DEFAULT=Object.freeze({
+  id:'AF',
+  name:PROTO_AF_NAME,
+  ref:'',
+  sieves:Object.freeze([4,2,1,0.5]),                  // mm, from the largest: >4, 4–2, 2–1, 1–0.5
+  channels:Object.freeze(['HF','LF','HC','DS','STR','C14']),
+  steps:Object.freeze([100,200,250,300,400]),         // Kabukcu & Chabal 2021
+  flat:50,                                            // consecutive fragments without new taxa (S3, §5)
+  required:Object.freeze(['site_code','su','id_samp','wood_type','channel','fraction','fracture_type','family','eco'])   // fields without which a record is not saved
+});
+// fields that a protocol can make required; site and SU always are (unit of the curves)
+const PROTO_REQ_OPTS=[['site_code','site'],['su','SU'],['id_samp','id samp.'],['trench','trench'],['context','context'],['wood_type','wood type'],
+  ['channel','channel'],['fraction','fraction'],['fracture_type','fracture type'],['fragility','fragility'],['family','family'],['eco','eco'],
+  ['operator','operator'],['microscope','microscope'],['magnification','magnification']];
+const PROTO_REQ_FIXED=['site_code','su'];
+const protoReqLabel=k=>(PROTO_REQ_OPTS.find(o=>o[0]===k)||[k,k])[1];
+const PROTO_AF_REFS=[
+  'Laboratory protocol of CASEs, Universitat Pompeu Fabra: AnthracoForm, Supplementary Material S3. Minervini, I. AnthracoForm: offline single-file tool for anthracological determination and analysis. Zenodo. https://doi.org/10.5281/zenodo.20487673',
+  'Kabukcu, C. and Chabal, L. 2021. Sampling and quantitative analysis methods in anthracology from archaeological contexts: achievements and prospects. Quaternary International 593–594: 6–18. https://doi.org/10.1016/j.quaint.2020.11.004',
+  'Smart, T.L. and Hoffman, E.S. 1988. Environmental interpretation of archaeological charcoal. In: Hastorf, C.A. and Popper, V.S. (eds.) Current Paleoethnobotany. Chicago: University of Chicago Press, 167–205.'
+];
+const PROTO_SLOTS=['P1','P2','P3'];
+const PROTO_LS='af_protocol_slots',PROTO_USE='af_protocol_use';
+let PROTO=PROTO_DEFAULT;
+let protoSlots={P1:null,P2:null,P3:null};
+let protoReady=false;
+
+const protoCode=x=>String(x).replace('.','');
+function protoFractions(p){
+  p=p||PROTO;const s=p.sieves;if(!s||!s.length) return [];
+  const out=[{code:'gt'+protoCode(s[0]),label:'>'+s[0]}];
+  for(let i=0;i<s.length-1;i++) out.push({code:protoCode(s[i])+'to'+protoCode(s[i+1]),label:s[i]+'–'+s[i+1]});
+  return out;
+}
+const protoTxt=v=>String(v||'').replace(/[|\r\n]+/g,' ').replace(/\s+/g,' ').trim();
+
+// checks a protocol (browser, window or CSV); returns {p} or {err}
+function protoClean(o,id){
+  if(!o||typeof o!=='object') return {err:'not a protocol'};
+  const num=v=>typeof v==='number'?v:parseFloat(String(v).replace(',','.'));
+  const sieves=[...new Set((o.sieves||[]).map(num))].filter(x=>isFinite(x)&&x>0).sort((a,b)=>b-a);
+  if(!sieves.length) return {err:'sieves: at least one mesh size (mm), greater than 0'};
+  if(sieves.length>8) return {err:'sieves: 8 at most'};
+  if((o.sieves||[]).length!==sieves.length) return {err:'sieves: only numbers greater than 0, each once'};
+  const channels=CHANNEL_VALUES.filter(c=>(o.channels||[]).map(x=>String(x).toUpperCase()).includes(c));
+  if(!channels.length) return {err:'channels: at least one'};
+  const steps=[...new Set((o.steps||[]).map(num))].filter(x=>Number.isInteger(x)&&x>0).sort((a,b)=>a-b);
+  if(!steps.length) return {err:'saturation steps: at least one whole number of fragments'};
+  if((o.steps||[]).length!==steps.length) return {err:'saturation steps: whole numbers greater than 0, each once'};
+  if(steps.length>10) return {err:'saturation steps: 10 at most'};
+  const flat=num(o.flat);
+  if(!Number.isInteger(flat)||flat<0||flat>10000) return {err:'flat stretch: a whole number, 0 = not used'};
+  const name=protoTxt(o.name).slice(0,60);
+  if(!name) return {err:'name: give the protocol a name'};
+  if(name.toLowerCase()===PROTO_AF_NAME.toLowerCase()) return {err:`name: "${PROTO_AF_NAME}" is the name of the official protocol`};
+  const req=Array.isArray(o.required)?o.required:PROTO_DEFAULT.required;   // a protocol saved without the list: the AnthracoForm list
+  const required=PROTO_REQ_OPTS.map(x=>x[0]).filter(k=>PROTO_REQ_FIXED.includes(k)||req.includes(k));
+  return {p:{id:id||o.id||'',name,ref:protoTxt(o.ref).slice(0,300),sieves,channels,steps,flat,required}};
+}
+
+// ---- the protocol in the CSV: one cell per record, readable ----
+// "AnthracoForm protocol", or: name | sieves 6/5/4/3 | channels HF/LF | steps 50/100 | flat 100 | required site_code/su/… | ref …
+function protoStamp(p){
+  p=p||PROTO;
+  if(p.id==='AF') return PROTO_AF_NAME;
+  return [p.name,`sieves ${p.sieves.join('/')}`,`channels ${p.channels.join('/')}`,`steps ${p.steps.join('/')}`,`flat ${p.flat}`,`required ${p.required.join('/')}`,p.ref?`ref ${p.ref}`:''].filter(Boolean).join(' | ');
+}
+function protoParse(s){
+  s=String(s||'').trim();if(!s) return null;
+  if(s===PROTO_AF_NAME) return {p:PROTO_DEFAULT};
+  const parts=s.split('|').map(x=>x.trim());
+  const o={name:parts[0]};
+  parts.slice(1).forEach(x=>{
+    const m=/^(\w+)\s*(.*)$/.exec(x);if(!m) return;
+    const k=m[1].toLowerCase(),v=m[2].trim(),L=v.split('/').map(y=>y.trim()).filter(Boolean);
+    if(k==='sieves') o.sieves=L;else if(k==='channels') o.channels=L;else if(k==='steps') o.steps=L;
+    else if(k==='flat') o.flat=v;else if(k==='ref') o.ref=v;else if(k==='required') o.required=L;
+  });
+  const r=protoClean(o,'');
+  return r.p?{p:r.p}:{err:r.err};
+}
+function protoTabName(k){
+  return 'Custom '+k.slice(1);   // FLOAT: always Custom 1-3, the name is in the tooltip and in the window
+}
+const protoSame=(a,b)=>!!a&&!!b&&protoStamp({...a,id:'x'})===protoStamp({...b,id:'x'});
+
+// ---- browser: the three custom protocols and the one in use ----
+function protoSaveSlots(){try{localStorage.setItem(PROTO_LS,JSON.stringify(protoSlots));}catch(e){}}
+function protoUseSave(){try{localStorage.setItem(PROTO_USE,PROTO.id);}catch(e){}}
+function protoNew(id){
+  const p=JSON.parse(JSON.stringify(PROTO_DEFAULT));p.id=id;p.name='Custom '+id.slice(1);p.ref='';return p;
+}
+function protoInit(){
+  try{const t=JSON.parse(localStorage.getItem(PROTO_LS)||'{}');
+    PROTO_SLOTS.forEach(id=>{if(t&&t[id]){const r=protoClean(t[id],id);if(r.p) protoSlots[id]=r.p;}});}catch(e){}
+  let use='';try{use=localStorage.getItem(PROTO_USE)||'';}catch(e){}
+  if(protoSlots[use]) PROTO=protoSlots[use];
+  applyProtocol();
+  protoReady=true;
+}
+// the stamp written in a record: a record already saved keeps its own; a new one (or one that has none) takes the protocol in use
+function protoForRecord(){
+  const r=currentIndex!==-1&&records[currentIndex];
+  return r&&String(r.protocol||'').trim()?r.protocol:protoStamp();
+}
+// file opened: its custom protocols come back into the three places. If the file was saved with a protocol other than
+// the one the form is set to, or has records without a protocol, a window asks what to do (21/12/2026).
+function protoAsk(html,buttons){
+  return new Promise(ok=>{
+    const ov=document.getElementById('proto-ask-overlay');
+    document.getElementById('proto-ask-body').innerHTML=html;
+    const foot=document.getElementById('proto-ask-foot');
+    foot.innerHTML=buttons.map((b,i)=>`<button class="${b.primary?'btn-apply':'btn-cancel'}" data-i="${i}">${escH(b.l)}</button>`).join('');
+    foot.querySelectorAll('button').forEach(el=>el.onclick=()=>{
+      const m=document.getElementById('pa-mark');const mark=!!(m&&m.checked);
+      ov.classList.remove('open');ok({v:buttons[+el.dataset.i].v,mark});});
+    ov.classList.add('open');
+  });
+}
+async function protoFromFile(){
+  if(!records.length) return;
+  const stamps=[...new Set(records.map(r=>String(r.protocol||'').trim()).filter(Boolean))];
+  const warn=[];
+  const placeOf=p=>{
+    let id=PROTO_SLOTS.find(k=>protoSame(protoSlots[k],p));if(id) return id;
+    id=PROTO_SLOTS.find(k=>!protoSlots[k])||PROTO_SLOTS.find(k=>protoSlots[k].name===p.name);
+    if(!id){warn.push(`"${p.name}" could not be loaded: the three custom places are taken (empty one in ⚙ Protocol and open the file again)`);return null;}
+    if(protoSlots[id]&&protoSlots[id].name===p.name) warn.push(`Custom ${id.slice(1)} "${p.name}" has been replaced by the version saved in this file`);
+    protoSlots[id]={...p,id};return id;
+  };
+  const byStamp={};
+  stamps.forEach(s=>{const r=protoParse(s);if(!r||!r.p){warn.push(`a protocol of the file is not understood: "${s.slice(0,60)}…" (${r&&r.err})`);return;}
+    byStamp[s]=r.p.id==='AF'?'AF':placeOf(r.p);});
+  protoSaveSlots();applyProtocol();
+  const cnt=s=>records.filter(r=>String(r.protocol||'').trim()===s).length;
+  const unst=records.length-records.filter(r=>String(r.protocol||'').trim()).length;
+  const last=records.filter(r=>String(r.protocol||'').trim()).sort((a,b)=>(parseInt(b.id_det)||0)-(parseInt(a.id_det)||0))[0];
+  const fid=last?byStamp[String(last.protocol).trim()]:null;
+  const fileP=fid==='AF'?PROTO_DEFAULT:fid?protoSlots[fid]:null;
+  const cur=PROTO;
+  const differs=fileP&&protoStamp(fileP)!==protoStamp(cur);
+  const box=(t,p)=>`<div style="margin:6px 0 8px;padding:6px 9px;border:1px solid var(--border2);border-radius:4px;background:var(--s2)"><div style="font-family:var(--mono);font-size:13px;color:var(--text-d)">${t}</div><b>${escH(p.name)}</b><div style="font-size:13px;color:var(--text-d)">${escH(protoSummary(p))}</div></div>`;
+  const others=stamps.length>1?`<div class="proto-note">Protocols in this file: ${stamps.map(s=>{const x=protoParse(s);return `${escH(x&&x.p?x.p.name:'not understood')} (${cnt(s)})`;}).join(' · ')}${unst?` · no protocol saved (${unst})`:''}.</div>`:'';
+  const mark=unst?`<label style="display:flex;gap:7px;align-items:flex-start;margin-top:10px;font-size:14px;cursor:pointer"><input type="checkbox" id="pa-mark" style="width:auto;margin-top:3px"><span>Write the chosen protocol into the <b>${unst}</b> record${unst>1?'s':''} without one (made before the column protocol existed). The file is saved.</span></label>`:'';
+  const wl=warn.length?`<div class="proto-err" style="margin-top:8px">⚠ ${warn.map(escH).join('<br>⚠ ')}</div>`:'';
+  let res=null;
+  if(differs){
+    res=await protoAsk(`<b>This file was saved with a different protocol.</b>`
+      +box(`protocol of the file (last record, ${cnt(String(last.protocol).trim())} of ${records.length} records)`,fileP)
+      +box('protocol AnthracoForm is set to',cur)
+      +`<div class="proto-note">New records are saved with the protocol in use; records already saved keep their own.</div>`+others+mark+wl,
+      [{l:'Keep '+cur.name,v:'keep'},{l:'Use '+fileP.name+' (protocol of the file)',v:'file',primary:true}]);
+  }else if(!last&&(unst||cur.id!=='AF')){
+    res=await protoAsk(`<b>No protocol is saved in this file.</b><div class="proto-note">Its ${records.length} records were made before the column protocol existed (AnthracoForm up to v1.14).</div>`
+      +box('protocol AnthracoForm is set to',cur)+mark+wl,
+      cur.id==='AF'?[{l:'OK',v:'keep',primary:true}]:[{l:'Keep '+cur.name,v:'keep'},{l:'Use AnthracoForm protocol',v:'af',primary:true}]);
+  }else if(last&&!fileP){
+    res=await protoAsk(`<b>The protocol of this file could not be loaded.</b>`+box('AnthracoForm stays on',cur)+others+mark+wl,[{l:'OK',v:'keep',primary:true}]);
+  }else if(unst){
+    res=await protoAsk(`<b>Some records of this file have no protocol.</b>`+box('protocol of the file and of the form',cur)+others+mark+wl,[{l:'OK',v:'keep',primary:true}]);
+  }
+  if(res&&res.v==='file') PROTO=fileP;
+  else if(res&&res.v==='af') PROTO=PROTO_DEFAULT;
+  protoUseSave();applyProtocol();
+  if(res&&res.mark){
+    const st=protoStamp();let n=0;
+    records.forEach(r=>{if(!String(r.protocol||'').trim()){r.protocol=st;n++;}});
+    if(csvHandle){try{await writeFile();}catch(e){}}
+    showToast(`${n} records marked with ${PROTO.name}`+(csvHandle?' — file saved':' — download the CSV to keep it'));
+  }else if(!res) showToast(`Protocol of this file: ${PROTO.name}`+(warn.length?' · ⚠ '+warn.join(' · '):''),warn.length>0);
+}
+// ---- the form follows the protocol ----
+function applyProtocol(){
+  SAT_STEPS=PROTO.steps.slice();
+  REQ_FIELDS=PROTO.required.slice();
+  if(typeof clearRequired==='function') clearRequired();
+  const cl=channelLocks.filter(v=>PROTO.channels.includes(v));
+  if(cl.length!==channelLocks.length){channelLocks=cl;try{localStorage.setItem('af_lock_channel',channelLocks.join(','));}catch(e){}}
+  refreshChannelLockChips();
+  protoFracPills();
+  protoChannelVis();
+  const sp=document.getElementById('sat-panel');
+  if(sp) sp.title=`Fragments on the curve (indeterminate, A/B and cf. Genus excluded; Genus cf. species counts as Genus sp.), towards the next step: ${SAT_STEPS.join(', ')}`
+    +(PROTO.flat?` · stop rule: flat for ${PROTO.flat} fragments`:'')+` · protocol: ${PROTO.name}`;
+  const b=document.getElementById('btn-protocol');
+  if(b){
+    b.textContent='⚙ '+(PROTO.id==='AF'?'Protocol':PROTO.name);
+    b.classList.toggle('proto-custom',PROTO.id!=='AF');
+    b.title=`Protocol in use: ${PROTO.name}`+(PROTO.id==='AF'?' (S3, default)':` (custom ${PROTO.id.slice(1)})`)+'. New records are saved with it (column protocol). Click to see or change it';
+  }
+  if(protoReady){try{updateSatPanel();}catch(e){}}
+  if(typeof lnRefresh==='function') lnRefresh();
+}
+function protoFracPills(){
+  const box=document.getElementById('fraction-pills');if(!box) return;
+  const fr=protoFractions(),cur=pillValues.fraction||'';
+  const items=fr.map(f=>({...f,off:false}));
+  if(cur&&!fr.some(f=>f.code===cur)) items.push({code:cur,label:cur,off:true});
+  box.innerHTML=items.map(f=>`<div class="pill-opt${f.off?' off-proto':''}${f.code===cur?' on':''}" data-group="fraction" data-value="${escH(f.code)}" onclick="setPill('fraction','${escH(f.code)}')"${f.off?' title="Fraction of this record: not in the active protocol"':''}>${escH(f.label)}</div>`).join('');
+}
+function protoChannelVis(){
+  const cur=(pillValues.hflf||'').toUpperCase();
+  CHANNEL_VALUES.forEach(v=>{
+    const on=PROTO.channels.includes(v);
+    const pill=document.querySelector(`.pill-opt[data-group="hflf"][data-value="${v}"]`);
+    if(pill){pill.style.display=on||cur===v?'':'none';pill.classList.toggle('off-proto',!on);pill.title=on?'':'Channel of this record: not in the active protocol';}
+    const lk=document.getElementById('lock-ch-'+v);if(lk) lk.style.display=on?'':'none';
+  });
+  const show=(id,on)=>{const e=document.getElementById(id);if(e) e.style.display=on?'':'none';};
+  show('sp-hflf',PROTO.channels.includes('HF')||PROTO.channels.includes('LF'));
+  show('sp-ds',PROTO.channels.includes('DS'));
+  show('sp-hc',PROTO.channels.includes('HC'));
+}
+
+// ---- stop rule: flat stretch at the end of the curve ----
+function protoFlatInfo(d){
+  if(!PROTO.flat||!d||!d.total) return '';
+  const ok=d.flatRun>=PROTO.flat;
+  return `<span title="Fragments since the last new taxon; the protocol closes the curve after ${PROTO.flat}">flat: <b style="color:${ok?'var(--acc)':'inherit'}">${d.flatRun}</b>/${PROTO.flat}${ok?' ✓':''}</span>`;
+}
+function protoStopNote(d){
+  if(!PROTO.flat||!d||!d.total) return '';
+  const ok=d.flatRun>=PROTO.flat;
+  return `<br>flat <b>${d.flatRun}</b>/${PROTO.flat}`+(ok?` · <b style="color:var(--acc)">stop rule met</b>`:'');
+}
+
+
+// ---- reports: the protocol(s) of the records, summary and references ----
+function protoSummary(p){
+  p=p||PROTO;
+  const fr=protoFractions(p);
+  return `sieves ${p.sieves.join(', ')} mm (fractions ${fr.map(f=>f.label).join(', ')}) · channels ${p.channels.join(', ')} · saturation steps ${p.steps.join(', ')}`
+    +` · stop rule: ${p.flat?`curve flat for ${p.flat} consecutive fragments without new taxa`:'none'}`
+    +` · required fields: ${p.required.map(protoReqLabel).join(', ')}`;
+}
+// protocols of a set of records: [{p, name, n}] ; p null = not recorded or not understood
+function protoOfRecords(R){
+  const m=new Map();
+  R.forEach(r=>{const s=String(r.protocol||'').trim();m.set(s,(m.get(s)||0)+1);});
+  return [...m.entries()].map(([s,n])=>{const x=s?protoParse(s):null;return {p:x&&x.p||null,name:x&&x.p?x.p.name:s?'not understood':'no protocol saved',n,stamp:s};})
+    .sort((a,b)=>b.n-a.n);
+}
+function protoNameOf(stamp){const x=protoParse(stamp);return x&&x.p?x.p.name:String(stamp||'').trim()?'not understood':'no protocol saved';}
+// page 1: one line
+function protoRepLine(R){
+  const L=protoOfRecords(R);
+  return `<div class="note" style="white-space:normal;font-size:.82em;margin-top:6px"><b>Protocol</b>: ${L.map(x=>`${escH(x.name)}${L.length>1?` (${x.n})`:''}`).join(' · ')} — summary and references on the last page</div>`;
+}
+// last page: each protocol of the records, its parameters and its references
+function protoRepPage(R){
+  const L=protoOfRecords(R),tot=R.length;
+  const refs=new Set();
+  const blocks=L.map(x=>{
+    if(!x.p) return `<div style="margin-bottom:12px"><div class="st">${escH(x.name)} — ${x.n} of ${tot} records</div><div style="font-size:.9em;color:#8a8878">${x.stamp?escH(x.stamp):'Records saved without a protocol: made before the column protocol existed (AnthracoForm up to v1.14), and not marked when the file was opened.'}</div></div>`;
+    if(x.p.id==='AF') PROTO_AF_REFS.forEach(r=>refs.add(r));else if(x.p.ref) refs.add(x.p.ref);
+    return `<div style="margin-bottom:12px"><div class="st">${escH(x.name)}${x.p.id==='AF'?' (official, S3)':' (custom)'} — ${x.n} of ${tot} records</div><div style="font-size:.95em;line-height:1.5">${escH(protoSummary(x.p))}</div>${x.p.id!=='AF'&&x.p.ref?`<div style="font-size:.9em;margin-top:2px">Reference: ${escH(x.p.ref)}</div>`:''}</div>`;
+  }).join('');
+  refs.add('Data recorded with AnthracoForm (Minervini, Zenodo, https://doi.org/10.5281/zenodo.20487673). The form never stops the recording: steps and stop rule are shown beside the curves, and the decision stays with the analyst.');
+  return `<div><div class="st" style="font-size:1.05em">Protocol of the records</div>${blocks}</div>`
+    +`<div style="margin-top:8px"><div class="st">References</div><ul style="margin:4px 0 0 18px;font-size:.88em;line-height:1.45">${[...refs].map(r=>`<li style="margin-bottom:4px">${escH(r)}</li>`).join('')}</ul></div>`;
+}
+
+// ---- window: the form follows it at once ----
+let protoView='AF';   // which protocol the window shows
+function openProtoModal(){protoView=PROTO.id;renderProto();document.getElementById('proto-overlay').classList.add('open');}
+function closeProtoModal(){document.getElementById('proto-overlay').classList.remove('open');}
+// choosing a protocol puts it in use; an empty custom place starts from the AnthracoForm values
+function protoUse(id){
+  if(id!=='AF'&&!protoSlots[id]){protoSlots[id]=protoNew(id);protoSaveSlots();}
+  PROTO=id==='AF'?PROTO_DEFAULT:protoSlots[id];protoView=id;protoUseSave();applyProtocol();renderProto();
+}
+function protoClear(){
+  const id=protoView,p=protoSlots[id];if(id==='AF'||!p) return;
+  const n=records.filter(r=>String(r.protocol||'').trim()===protoStamp(p)).length;
+  if(!confirm(`Empty Custom ${id.slice(1)} ("${p.name}")?`+(n?`\nThe ${n} records of the open file saved with it keep it: it comes back when the file is opened again.`:''))) return;
+  protoSlots[id]=null;protoSaveSlots();protoUse('AF');
+}
+function protoSplit(t){
+  t=String(t||'').trim();if(!t) return [];
+  let parts=t.split(/[\s;\/]+/).map(x=>x.replace(/,+$/,'')).filter(Boolean);
+  if(parts.length===1&&parts[0].includes(',')&&parts[0].includes('.')) parts=parts[0].split(',');
+  else if(parts.length===1&&(parts[0].match(/,/g)||[]).length>1) parts=parts[0].split(',');
+  return parts.map(x=>x.replace(',','.')).map(x=>x===''?NaN:Number(x));
+}
+function protoReadForm(){
+  const v=id=>document.getElementById(id).value;
+  return {name:v('pr-name'),ref:v('pr-ref'),sieves:protoSplit(v('pr-sieves')),
+    channels:[...document.querySelectorAll('#pr-channels input:checked')].map(i=>i.value),
+    steps:protoSplit(v('pr-steps')),flat:v('pr-flat')===''?0:Number(v('pr-flat')),
+    required:[...document.querySelectorAll('#pr-req input:checked')].map(i=>i.value)};
+}
+// every valid change is applied to the form and kept in the browser; an invalid one waits, with the reason
+function protoLive(){
+  const id=protoView;if(id==='AF') return;
+  const e=document.getElementById('pr-err');
+  const o=protoReadForm();
+  const dup=PROTO_SLOTS.find(k=>k!==id&&protoSlots[k]&&protoSlots[k].name.toLowerCase()===protoTxt(o.name).toLowerCase());
+  const r=dup?{err:`name: already used by Custom ${dup.slice(1)}`}:protoClean(o,id);
+  e.textContent=r.err?'⚠ '+r.err+' — not applied':'';
+  if(!r.p) return r;
+  const fr=protoFractions(r.p);
+  document.getElementById('pr-frprev').textContent='fractions: '+fr.map(f=>`${f.label} (${f.code})`).join(' · ');
+  protoSlots[id]=r.p;protoSaveSlots();
+  PROTO=r.p;protoUseSave();applyProtocol();
+  document.getElementById('pr-sum').textContent=protoSummary(r.p);
+  const sn=document.getElementById('pr-srcname');if(sn) sn.textContent=r.p.name;
+  const t=document.querySelector(`.proto-use button[data-id="${id}"]`);if(t){t.textContent=protoTabName(id);t.title=r.p.name+' (Custom '+id.slice(1)+')';}
+  return r;
+}
+function renderProto(){
+  const id=protoView,cu=id!=='AF',d=cu?protoSlots[id]:PROTO_DEFAULT,dis=cu?'':' disabled';
+  const fr=protoFractions(d);
+  const chk=(cid,vals,on)=>`<div class="proto-chk" id="${cid}">`+vals.map(([v,l])=>`<label><input type="checkbox" value="${v}"${on.includes(v)?' checked':''}${dis} onchange="protoLive()">${escH(l)}</label>`).join('')+'</div>';
+  const tab=(k,l)=>`<button data-id="${k}" class="${k===id?'on':''}${k!=='AF'&&!protoSlots[k]?' empty':''}" onclick="protoUse('${k}')" title="${k==='AF'?'Official protocol (S3)':protoSlots[k]?escH(protoSlots[k].name)+' (Custom '+k.slice(1)+')':'Custom '+k.slice(1)+': empty, click to start from the AnthracoForm values'}">${escH(l)}</button>`;
+  const nRec=records.filter(r=>String(r.protocol||'').trim()===protoStamp(d)).length;
+  document.getElementById('proto-body').innerHTML=
+    `<div class="proto-use" style="display:flex;margin-bottom:10px">${tab('AF','AnthracoForm')}${PROTO_SLOTS.map(k=>tab(k,protoSlots[k]?protoTabName(k):'Custom '+k.slice(1)+' +')).join('')}</div>`
+    +`<div class="proto-src">${cu?`<b id="pr-srcname">${escH(d.name)}</b> (Custom ${id.slice(1)}) is in use: every change is applied to the form at once and kept in this browser.`:`<b>AnthracoForm protocol</b> is in use: the protocol of the CASEs laboratory, UPF (S3). It cannot be changed; a custom protocol (up to three) is set up in the other places.`}`
+      +` New records are saved with it (column <code>protocol</code> of the CSV)${nRec?`; ${nRec} records of the open file already have it`:''}.</div>`
+    +`<div class="proto-row"><label for="pr-name">name</label><input type="text" id="pr-name" value="${escH(d.name)}"${dis} oninput="protoLive()"></div>`
+    +`<div class="proto-row"><label for="pr-ref">reference</label><input type="text" id="pr-ref" value="${escH(cu?d.ref:'S3 · Kabukcu & Chabal 2021 · Smart & Hoffman 1988')}" placeholder="e.g. Chabal et al. 1999, or the protocol of your laboratory"${dis} oninput="protoLive()"><div class="proto-prev">printed in the references of the reports</div></div>`
+    +`<div class="proto-row"><label for="pr-sieves">sieves (mm)</label><input type="text" id="pr-sieves" value="${d.sieves.join(' ')}" placeholder="4 2 1 0.5"${dis} oninput="protoLive()"><div class="proto-prev" id="pr-frprev">fractions: ${fr.map(f=>`${escH(f.label)} (${f.code})`).join(' · ')}</div></div>`
+    +`<div class="proto-row"><label>channels in use</label>${chk('pr-channels',CHANNEL_VALUES.map(c=>[c,c]),d.channels)}</div>`
+    +`<div class="proto-row"><label for="pr-steps">saturation steps</label><input type="text" id="pr-steps" value="${d.steps.join(' ')}" placeholder="100 200 250 300 400"${dis} oninput="protoLive()"><div class="proto-prev">fragments on the curve; dashed lines of all curves</div></div>`
+    +`<div class="proto-row"><label for="pr-flat">flat stretch</label><input type="number" min="0" id="pr-flat" value="${d.flat}"${dis} oninput="protoLive()"><div class="proto-prev">consecutive fragments without new taxa after which a curve can be closed (HF+LF, DS, HC); 0 = not used</div></div>`
+    +`<div class="proto-row"><label>required fields</label><div class="proto-chk" id="pr-req">`+PROTO_REQ_OPTS.map(([k,l])=>`<label${PROTO_REQ_FIXED.includes(k)?' title="always required: unit of the curves"':''}><input type="checkbox" value="${k}"${d.required.includes(k)?' checked':''}${dis||PROTO_REQ_FIXED.includes(k)?' disabled':''} onchange="protoLive()">${escH(l)}</label>`).join('')+`<div class="proto-prev" style="flex-basis:100%">a record is not saved while one of them is empty; site and SU always are</div></div></div>`
+    +`<div class="proto-err" id="pr-err"></div>`
+    +`<div class="proto-note"><b>Summary in the reports:</b> <span id="pr-sum">${escH(protoSummary(d))}</span></div>`
+    +`<div class="proto-note">Records already saved keep their protocol, and a fraction or a channel that is not in the protocol in use is shown dashed. Opening a CSV, its custom protocols come back here and the protocol of its last record is put in use. The form never stops the recording: steps and stop rule are shown beside the curves, and the decision stays with the analyst.</div>`;
+  document.getElementById('proto-foot').innerHTML=(cu?`<button class="btn-cancel" onclick="protoClear()">Empty Custom ${id.slice(1)}</button>`:'')+`<button class="btn-apply" onclick="closeProtoModal()">Close</button>`;
+}
+
+// ============================================================
+// START SCREEN (v1.15, 21/12/2026; FLOAT copy v1.16: step 1 also has the data folder 📁 and the site menu): 1 data (new or existing CSV), 2 protocol, 3 photo folders, then the form.
+// The data come first because a file can bring its own protocol (window "Protocol of this file").
+// The buttons call the same functions as the file bar; the screen only shows where things stand.
+// ============================================================
+function lnOpenCsv(){if(HAS_FSA) selectFolder();else document.getElementById('csv-open-input').click();}
+function lnRefresh(){
+  const box=document.getElementById('ln-steps');if(!box) return;
+  const reg=document.getElementById('ln-region');if(reg) reg.textContent=REGION.name||'';
+  const fname=(csvHandle&&csvHandle.name)||openedName||'';
+  const has=!!fname;
+  const st=(ok,txt)=>`<span class="ln-st${ok?' ok':''}">${ok?'✓ ':''}${txt}</span>`;
+  const f=k=>{const r=REM[k];return r.on?st(true,escH(r.h.name)):r.h?st(false,`${escH(r.h.name)} (click to connect)`):st(false,'not chosen')};
+  // 1 data
+  document.getElementById('ln-data-st').innerHTML=has?st(true,`${escH(fname)} — ${records.length} record${records.length===1?'':'s'}`):st(false,'no file yet');
+  // 1 data, FLOAT: the data folder and its sites
+  document.getElementById('ln-dir-st').innerHTML=f('data');
+  const ls=document.getElementById('ln-site');
+  if(ls){ls.style.display=REM.data.on&&dataSites.length?'':'none';
+    ls.innerHTML=`<option value="">Site…</option>`+dataSites.map(x=>`<option value="${escH(x.site)}"${x.site===dataSite?' selected':''}>${escH(x.site)}</option>`).join('');}
+  // 2 protocol
+  const tabs=[['AF','AnthracoForm'],...PROTO_SLOTS.filter(k=>protoSlots[k]).map(k=>[k,protoTabName(k)])];
+  document.getElementById('ln-proto').innerHTML=tabs.map(([k,l])=>`<button class="${PROTO.id===k?'on':''}" onclick="protoUse('${k}');lnRefresh()"${k!=='AF'&&protoSlots[k]?` title="${escH(protoSlots[k].name)}"`:''}>${escH(l)}</button>`).join('')
+    +`<button class="ln-edit" onclick="openProtoModal()" title="See, change or add a protocol (up to three custom ones)">⚙ edit…</button>`;
+  document.getElementById('ln-proto-st').textContent=protoSummary();
+  // 3 folders
+  document.getElementById('ln-ref-st').innerHTML=(()=>{let C=null;try{C=REF.col;}catch(e){}   // FLOAT: the collection may be the one of the data folder (REF is declared later in the page)
+    return !REM.ref.h&&C&&C.state==='on'&&!C.own?st(true,`${escH(C.path)} (in the data folder)`):f('ref');})();
+  document.getElementById('ln-photo-st').innerHTML=f('photo');
+  document.getElementById('ln-go').disabled=!has;
+  document.getElementById('ln-go').title=has?'':'Create or open a CSV first';
+  const nw=document.getElementById('ln-new');if(nw) nw.style.display=HAS_FSA?'':'none';
+}
+function lnShow(){
+  const o=document.getElementById('welcome-overlay');if(!o) return;
+  let hide=false;try{hide=localStorage.getItem('af_hide_tagline')==='1';}catch(e){}
+  const t=document.getElementById('ln-tag');if(t) t.style.display=hide?'none':'';
+  lnRefresh();o.classList.add('open');
+}
+// the welcome message of the start screen (unchanged from the welcome window) can be hidden for good (this browser)
+function lnHideTag(){try{localStorage.setItem('af_hide_tagline','1');}catch(e){}const t=document.getElementById('ln-tag');if(t) t.style.display='none';}
+function lnGo(){closeWelcome();}
+
 (function init(){
+  protoInit();
   setWoodType(currentWoodType);
   renderTaph();renderViews();
   initLocks();
@@ -5286,10 +5814,9 @@ function closeWelcome(){
   if(dont&&dont.checked){try{localStorage.setItem('af_skip_welcome','1');}catch(e){}}
   ovl.classList.remove('open');
 }
-(function showWelcome(){
-  try{if(localStorage.getItem('af_skip_welcome')==='1')return;}catch(e){}
-  const ovl=document.getElementById('welcome-overlay');
-  if(ovl) ovl.classList.add('open');
+(function showWelcome(){   // 21/12/2026: the start screen, at every start; FLOAT: not when opened on a site (#site=)
+  if(hashSite()) return;
+  lnShow();
 })();
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){
@@ -5900,8 +6427,10 @@ const HELP=[
  ['#btn-connect','Open CSV: choose the CSV file of a site. AnthracoForm writes every record into this file each time you save; the name of the file does not change. The file bar shows when the file was last saved and by whom.'],
  ['#btn-new','New CSV: create an empty CSV file for a new site. One file per site.'],
  ['#btn-reload','Reload the CSV from disk, e.g. after editing it in another program.'],
- ['#btn-photo-dir','Photo folder: the folder where the photographs of the project are kept. Choose it once; photos are linked to records by their path inside this folder.'],
- ['#btn-data-dir','Data folder: the folder of the project, with one subfolder per site (e.g. ABC/ABC_determinations.csv). Choose it once; then pick the site from the menu, or open AnthracoForm with …html#site=ABC (as the links of FLOAT do) and the file of that site opens by itself.'],
+ ['#btn-photo-dir','Charcoal photos: the folder where the photographs of the fragments (the charcoal of the sites) are kept, wherever it is. Choose it once; photos are linked to records by their path inside this folder, and a photo whose name says section and fragment (e.g. MGL_SU11_HC_TRV_ID032_1.jpg) is shown with its record by itself. With a data folder, the folder SITE/photos of each site is looked at first. Alt+click forgets the folder.'],
+ ['#btn-ref-dir','Ref photos: the folder of the photographs of your reference collection of modern woods, wherever it is. One file per photo, named Genus_species_TRV_01.jpg (TRV, TAN or RAD); the photos may sit in sub-folders. Choose it once. They are shown in Compare Taxa, with 📷 beside det, in the Reverse Lookup and in the viewer, beside the photos of the fragments. Without it, the collection is looked for in the data folder (Ref_collection/charcoals/…). Alt+click forgets the folder.'],
+ ['#btn-data-dir','Data folder: the folder of the project, with one subfolder per site (e.g. ABC/ABC_determinations.csv). Choose it once; then pick the site from the menu, or open AnthracoForm with …html#site=ABC (as the links of FLOAT do) and the file of that site opens by itself. Alt+click forgets the folder.'],
+ ['#btn-protocol','Protocol: the sieves (fractions), the channels in use, the steps of the saturation curves and the stop rule. The AnthracoForm protocol (S3) is the default and cannot be changed; up to three custom protocols can be set up beside it: the form follows the one in use at once. Every record is saved with its protocol (last column of the CSV): opening a file brings its protocols back, and a window warns if the file was saved with a protocol other than the one in use. The reports print the protocols of their records with a summary and the references.'],
  ['#data-site','Site: opens the file SITE_determinations.csv of that site in the data folder (it is created, after asking, if missing). New records get this site; saving a record of another site into it asks first.'],
  ['#btn-open','Open a CSV file (browsers without direct file access: save with Download CSV).'],
  ['#find-su','Find: type an SU and press Enter to jump to its records (Enter again for the next one).'],
@@ -5929,19 +6458,19 @@ const HELP=[
  ['.pill-opt[data-group="hflf"][data-value="DS"]','DS: dry sieving in the field, volume not recorded. Adds taxa (conditional discovery curve) but not abundances.'],
  ['.pill-opt[data-group="hflf"][data-value="STR"]','STR: closed context (hearth, oven, concentration): one or a few burning events, analysed on their own.'],
  ['.pill-opt[data-group="hflf"][data-value="C14"]','C14: fragment chosen for radiocarbon dating. Identify it before sending it to the laboratory.'],
- ['.pill-opt[data-group="fraction"]','Size fraction of the fragment (mm). Stored as gt4, 4to2, 2to1, 1to05 so that spreadsheets do not turn them into dates.'],
+ ['.pill-opt[data-group="fraction"]','Size fraction of the fragment (mm), from the sieves of the active protocol (⚙ Protocol). Stored as codes (gt4, 4to2, 2to1, 1to05 in the AnthracoForm protocol) so that spreadsheets do not turn them into dates. A value that is not in the active protocol is shown dashed.'],
  ['.pill-opt[data-group="fracture_type"]','Fracture type: how the fragment broke (irregular, cubical, wedge shaped, elongated).'],
  ['.pill-opt[data-group="fragility"]','Fragility: how the fragment behaves when broken. fragile = crumbles, clean sections hard to obtain; hard = snaps cleanly, flat faces at the first attempt. Leave empty for a normal fragment.'],
  ['#det','Identification: type the taxon. Use "cf." for uncertain identifications, "A/B" when you cannot choose between two taxa. In the curves "Genus cf. species" counts as "Genus sp." (the genus is certain); "cf. Genus" and "A/B" stay out.'],
  ['#btn-cf','Add or remove "cf." (uncertain identification).'],
  ['#btn-map','Map of the taxon written in det: the sites (and, nearer, the SU) where it was found and the points where it grows today, from the tables of the database in the data folder (_DB_data), the same that QGIS reads. The number is that of the sites. It is there only when the data folder has the tables.'],
- ['#btn-ref','Photos of the taxon written in det (or, if it has none, of its genus): those of the reference collection (folder Ref_collection of the data folder) and those of the fragments of the sites with that identification. Opens the viewer: up to three taxa side by side, TRV, TAN and RAD; with one taxon, collection and site fragments side by side.'],
+ ['#btn-ref','Photos of the taxon written in det (or, if it has none, of its genus): those of the reference collection (🖼 Ref photos, or the folder Ref_collection of the data folder) and those of the fragments of the sites with that identification. Opens the viewer: up to three taxa side by side, TRV, TAN and RAD; with one taxon, collection and site fragments side by side.'],
  ['.rf-head','Photos of the compared taxa, one row per section. COLLECTION = reference collection of modern woods; site and number (e.g. ABC 25) = a fragment of that site, with the identification written in its record. The collection comes first; All / Collection / Site fragments choose what is shown. ◀ ▶ change photo; a click on a photo opens the viewer on that section.'],
  ['.undet-wrap','Undetermined: tick it when the fragment cannot be identified.'],
  ['#taxa-bar','Taxa already identified in this file: click one to write it in the identification field.'],
  ['#family','Botanical family: filled in automatically from the regional dictionary; you can change it.'],
  ['#eco','Ecological group: filled in automatically from the regional dictionary; you can change it.'],
- ['#sp-curve','Saturation curve of this SU: number of taxa (vertical) against identified fragments (horizontal). When it flattens, new fragments add no new taxa. Dashed lines: steps of 100, 200, 250, 300, 400 fragments. Click to open it full size.'],
+ ['#sp-curve','Saturation curve of this SU: number of taxa (vertical) against identified fragments (horizontal). When it flattens, new fragments add no new taxa. Dashed lines: the steps of the active protocol (⚙ Protocol; 100, 200, 250, 300, 400 fragments in the AnthracoForm protocol). Click to open it full size.'],
  ['.sp-stats','For each curve: taxa, fragments on the curve and the next step. HF+LF and DS are per SU, HC per site. The highlighted row is the channel of the current fragment.'],
  ['#type','Morphological type: a group for fragments you recognise as the same wood but cannot name yet. With a genus-level identification ("Genus sp." or "Genus cf. species") the type counts as a taxon of its own in the curves (Tamarix type_1, Tamarix type_2…); without a certain genus it stays out. When you identify the type, all its fragments are updated together.'],
  ['#type_desc','Short description of the provisional type, to recognise it again.'],
@@ -6220,7 +6749,8 @@ document.addEventListener('DOMContentLoaded',()=>{try{if(localStorage.getItem('a
 
 // ============================================================
 // PHOTOS (16/12/2026: reference collection; 17/12/2026: fragments of the sites) — read only
-// The photos of the modern reference collection are read from the data folder:
+// The photos of the modern reference collection are read from the folder connected with 🖼 Reference photos (19/12/2026:
+// any folder, with the photos or with Ref_collection/charcoals/<region> inside) or, without it, from the data folder:
 //   <data folder>/Ref_collection/charcoals/<REGION.refDir>/Genus_species_SEC_NN.jpg   (SEC = TRV, TAN, RAD)
 // The file name is the key: there is no index file. The folder is only listed, a photo is read from
 // the disk when it is shown, nothing is ever written. They are shown in Compare Taxa, beside det (📷),
@@ -6257,22 +6787,33 @@ function refFindAll(name){
 const refNP=n=>`${n} photo${n===1?'':'s'}`;
 function refColText(){
   const C=REF.col||{state:'off'},st=C.state;
-  if(st==='off') return `connect the data folder (📁): the photos are read from ${refExpect()}`;
-  if(st==='gone') return `the data folder ${C.root} was not found (renamed or moved?): choose it again with 📁`;
-  if(st==='none') return `no folder ${refExpect()} in ${C.root}`;
+  if(st==='off') return `connect the folder of the reference collection (🖼 Ref photos), or a data folder (📁) with ${refExpect()} inside`;
+  if(st==='gone') return `the data folder ${C.root} was not found (renamed or moved?): choose it again with 📁, or connect the folder of the reference collection with 🖼`;
+  if(st==='none') return `no folder ${refExpect()} in ${C.root}: connect the folder of the reference collection with 🖼 Ref photos`;
   if(st==='err') return `${C.at||'the folder'} could not be read (${C.err})`;
   return `${C.path} · ${Object.keys(C.taxa).length} taxa · ${refNP(C.n)}`;
 }
 function spText(){
   const L=[];
   if(SP.list.length) L.push(`${refNP(SP.list.length)} of site fragments`);
-  if(SP.need) L.push(`${refNP(SP.need)} of site fragments not shown: no folder photos in the folder of the site and 📷 Photo folder not connected`);
+  if(SP.need) L.push(`${refNP(SP.need)} of site fragments not shown: no folder photos in the folder of the site and 📷 Charcoal photos not connected`);
   if(SP.miss.length) L.push(`${refNP(SP.miss.length)} of site fragments not found in the folder photos of the site${REM.photo.on?' or in '+REM.photo.h.name:''}`);
-  if(SP.odd.length) L.push(`${refNP(SP.odd.length)} in the folder photos with a name that matches no record (section, ID or SU): ${SP.odd.slice(0,4).join(', ')}${SP.odd.length>4?'…':''}`);
+  if(SP.odd.length) L.push(`${refNP(SP.odd.length)} in the photo folders with a name that matches no record (section, ID or SU): ${SP.odd.slice(0,4).join(', ')}${SP.odd.length>4?'…':''}`);
   return L.join(' · ');
 }
 function refStateText(){const t=spText();return refColText()+(t?' · '+t:'');}
 async function refChild(dir,test){for await(const [n,h] of dir.entries()) if(h.kind==='directory'&&test(n)) return h;return null;}
+// 19/12/2026: the folder connected with 🖼. It may be the folder of the photos itself (also with sub-folders, two levels),
+// or one that holds the folder of the region, directly or under charcoals (Ref_collection, _REF…).
+async function refLocateOwn(h){
+  REF.at=h.name;
+  const want=refKey(REGION.refDir);
+  if(refKey(h.name)===want) return {dir:h,path:h.name,depth:2};
+  let r=await refChild(h,n=>refKey(n)===want);if(r) return {dir:r,path:h.name+'/'+r.name};
+  const sub=await refChild(h,n=>/^(wood[ _-]?)?charcoals?$/i.test(n));
+  if(sub){r=await refChild(sub,n=>refKey(n)===want);if(r) return {dir:r,path:h.name+'/'+sub.name+'/'+r.name};}
+  return {dir:h,path:h.name,depth:2};
+}
 async function refLocate(root){
   REF.at=root.name;
   const top=await refChild(root,n=>/^_?ref(erence)?s?([ _-]?coll(ection)?s?)?$/i.test(n));
@@ -6332,12 +6873,13 @@ function spParse(text,site,ids){
 async function spScan(){
   const R=[],open=dataSite||'';
   if(REM.data.on) for(const s of dataSites) await phIndex(s.site);
+  const px=await phCommon();                                      // 19/12/2026: names recognised in the 📷 photo folder
   const oi=dataSites.find(x=>x.site===open);
-  records.forEach(r=>{if(r.photo_trv||r.photo_tan||r.photo_rad||(oi&&oi.pix&&oi.pix.by.has(String(r.id_det||'').trim()))) R.push([r,String(r.site_code||open||'').trim(),true]);});
+  records.forEach(r=>{const id=String(r.id_det||'').trim();if(r.photo_trv||r.photo_tan||r.photo_rad||(oi&&oi.pix&&oi.pix.by.has(id))||(px&&px.by.has(id))) R.push([r,String(r.site_code||open||'').trim(),true]);});
   if(REM.data.on) for(const s of dataSites){
     if(s.site===open) continue;                                   // the open file is read from the form, as it is now
     let f=null;try{f=await (await s.dir.getFileHandle(s.site+'_determinations.csv')).getFile();}catch(e){SP.files.delete(s.site);continue;}
-    const ids=s.pix?new Set(s.pix.by.keys()):null,mt=f.lastModified+'/'+f.size+'/'+(ids?[...ids].join():'');let c=SP.files.get(s.site);
+    const ids=s.pix||px?new Set([...(s.pix?s.pix.by.keys():[]),...(px?px.by.keys():[])]):null,mt=f.lastModified+'/'+f.size+'/'+(ids?[...ids].join():'');let c=SP.files.get(s.site);
     if(!c||c.mt!==mt){c={mt,recs:spParse(new TextDecoder('utf-8').decode(await f.arrayBuffer()),s.site,ids)};SP.files.set(s.site,c);}
     c.recs.forEach(r=>R.push([r,s.site,false]));
   }
@@ -6360,12 +6902,17 @@ async function spScan(){
   // photos of the folders that belong to no record: the name has no section or no ID, or the ID or the SU is not that of a record
   const used=new Set(list.map(p=>p.code+'|'+p.name));SP.odd=[];
   dataSites.forEach(s=>{if(s.pix){s.pix.odd.forEach(n=>SP.odd.push(n));s.pix.by.forEach(o=>Object.values(o).forEach(L=>L.forEach(p=>{const n=p.name.split('/').pop();if(!used.has(s.site+'|'+n)) SP.odd.push(n);})));}});
+  // 📷 photo folder: only the photos that carry the code of the open site and belong to none of its records
+  if(px){const os=String(open||(records[0]&&records[0].site_code)||'').trim().toUpperCase(),got=new Set(list.map(p=>p.name.toLowerCase()));
+    if(os){px.odd.forEach(p=>{if(p.site===os) SP.odd.push(p.name.split('/').pop());});
+      px.by.forEach(o=>Object.values(o).forEach(L=>L.forEach(p=>{const n=p.name.split('/').pop();if(p.site===os&&!got.has(n.toLowerCase())) SP.odd.push(n);})));}}
   SP.odd=[...new Set(SP.odd)].filter(n=>!list.some(p=>p.name===n)).sort();
   SP.list=list.sort((a,b)=>a.code.localeCompare(b.code)||a.num-b.num);SP.miss=miss;SP.need=need;
   SP.sig=list.map(p=>p.path+p.det+p.type).join(',')+'|'+need+'|'+miss.length+'|'+SP.odd.length;
 }
 function refNone(state,err){
-  return {state,err:err||'',at:REF.at,path:'',root:REM.data.h?REM.data.h.name:'',taxa:{},n:0,skipped:[]};
+  const h=REF.own?REM.ref.h:REM.data.h;
+  return {state,err:err||'',at:REF.at,path:'',root:h?h.name:'',own:!!REF.own,taxa:{},n:0,skipped:[]};
 }
 // collection + site fragments → one index: taxon → section → photos, the collection first
 function refCompose(){
@@ -6389,9 +6936,14 @@ function refScan(){
   const p=(async()=>{
     let sig,col;
     try{
-      const D=REM.data;REF.at='';
-      const gone=D.gone||(D.on&&D.h&&!(await dataAlive(D.h)));
-      const loc=!gone&&D.on&&D.h?await refLocate(D.h):null;
+      const X=REM.ref;let own=!!(X.on&&X.h);                       // the folder connected with 🖼, else the data folder
+      if(own&&!(await dataAlive(X.h))){                              // renamed or moved: the button says so, the data folder is used meanwhile
+        own=false;X.on=false;X.gone=true;X.asked=true;remUpdate('ref');
+        showToast(`Reference folder ${X.h.name} not found (renamed or moved?): choose it again with 🖼`,true);
+      }
+      const D=own?X:REM.data;REF.at='';REF.own=own;
+      const gone=!own&&(D.gone||(D.on&&D.h&&!(await dataAlive(D.h))));
+      const loc=!gone&&D.on&&D.h?(own?await refLocateOwn(D.h):await refLocate(D.h)):null;
       if(gone) col=refNone('gone');
       else if(!D.on||!D.h) col=refNone('off');
       else if(!loc) col=refNone('none');
@@ -6401,7 +6953,7 @@ function refScan(){
           REF.at=loc.path+(pre?'/'+pre.replace(/\/$/,''):'');
           for await(const [fn,h] of dir.entries()){
             if(fn.startsWith('.')||fn.startsWith('~$')) continue;
-            if(h.kind==='directory'){if(depth<1) await walk(h,pre+fn+'/',depth+1);continue;}
+            if(h.kind==='directory'){if(depth<(loc.depth||1)) await walk(h,pre+fn+'/',depth+1);continue;}
             if(!REF_IMG.test(fn)){if(/\.tiff?$/i.test(fn)) skipped.push({name:pre+fn,why:'tiff'});continue;}
             const m=REF_NAME.exec(fn.replace(/\.[^.]+$/,'')),key=m?refKey(m[1]):'';
             if(!key){skipped.push({name:pre+fn,why:'name'});continue;}
@@ -6413,7 +6965,7 @@ function refScan(){
         const ord=(a,b)=>a.num-b.num||a.name.localeCompare(b.name,undefined,{numeric:true});
         Object.values(taxa).forEach(t=>REF_SECS.forEach(S=>t.sec[S].sort(ord)));
         skipped.sort((a,b)=>a.name.localeCompare(b.name));
-        col={state:'on',err:'',at:REF.at,path:loc.path,root:REM.data.h.name,taxa,n,skipped};
+        col={state:'on',err:'',at:REF.at,path:loc.path,root:D.h.name,own,taxa,n,skipped};
         sig=paths.sort().join(',')+'|'+skipped.map(x=>x.name).join(',');
       }
     }catch(e){col=refNone('err',(e&&e.message)||String(e));}
@@ -6423,7 +6975,7 @@ function refScan(){
     if(sig!==REF.sig){
       REF.sig=sig;REF.col=col;
       REF.urls.forEach(u=>u.then(x=>{try{URL.revokeObjectURL(x);}catch(e){}},()=>{}));REF.urls.clear();
-      refCompose();refRefresh();
+      refCompose();refRefresh();if(typeof lnRefresh==='function') lnRefresh();
     }
   })();
   REF.busy=p;p.then(()=>{REF.busy=null;},()=>{REF.busy=null;});
@@ -6433,8 +6985,8 @@ function refScan(){
 function refSoon(){clearTimeout(REF.tm);REF.tm=setTimeout(async()=>{if(REF.busy){try{await REF.busy;}catch(e){}}refScan();},300);}
 async function refRescan(){if(REF.busy){try{await REF.busy;}catch(e){}}REF.sig='';SP.found.clear();SP.files.clear();await refScan();}
 function refAuto(){
-  if((REM.data.on||REM.photo.on)&&Date.now()-REF.t>15000) refScan();
-  if(currentIndex>=0&&REM.data.on) loadPhotosFromDir();      // photos put in SITE/photos while the record is open
+  if((REM.data.on||REM.photo.on||REM.ref.on)&&Date.now()-REF.t>15000) refScan();
+  if(currentIndex>=0&&(REM.data.on||REM.photo.on)) loadPhotosFromDir();      // photos put in SITE/photos while the record is open
 }
 window.addEventListener('focus',refAuto);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) refAuto();});
@@ -6615,7 +7167,7 @@ function refViewRender(){
   if(!keys.length){
     body.innerHTML=`<div class="rf-pick"><p>${REF.keys.length?'Choose a taxon:':'No photo with a recognised name in this folder.'}</p>`
       +`<div class="rf-chips">${REF.keys.concat(REF.tkeys).map(k=>`<button class="rf-btn" onclick="refSel(0,'${escH(k)}')">${escH(REF.taxa[k].label)}<small>${REF.taxa[k].n}</small></button>`).join('')}</div>`
-      +`<div class="rf-note">Collection: files <code>Genus_species_TRV_01.jpg</code>, <code>…_TAN_01.jpg</code>, <code>…_RAD_01.jpg</code> in <code>${escH(REF.path||refExpect())}</code>. Site fragments: the photos written in the records, read from the 📷 photo folder.</div></div>`;
+      +`<div class="rf-note">Collection: files <code>Genus_species_TRV_01.jpg</code>, <code>…_TAN_01.jpg</code>, <code>…_RAD_01.jpg</code> in <code>${escH(REF.path||refExpect())}</code> (🖼 Ref photos, or the data folder). Site fragments: the photos of the records, read from the folder photos of the site or from 📷 Charcoal photos.</div></div>`;
   }else{
     let cols=keys.map((k,i)=>({key:k,cls:'abc'[i],label:REF.taxa[k].label}));
     // one taxon with both kinds of photos: collection and site fragments side by side

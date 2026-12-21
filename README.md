@@ -51,7 +51,7 @@ data folder when a site is added. Photographs of charcoal fragments can be kept 
 
 ## Status
 
-Pre-release (v0.9). Files, columns and forms are in English; every column is explained in
+Pre-release (v0.9.1). Files, columns and forms are in English; every column is explained in
 the data dictionary, [`docs/`](docs).
 The form has not been tried on a tablet in the field yet. The form for seeds and fruits
 is not part of this release.

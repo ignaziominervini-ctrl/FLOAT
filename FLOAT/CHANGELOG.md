@@ -3,6 +3,15 @@
 All notable changes to the FLOAT form are documented here.
 This project follows simple incremental versioning (v0.9, v1.0, ...).
 
+## [v0.9.1] - 2026-12-21
+
+### Changed
+- AnthracoForm in `_AF/` updated to Saharo-Sindian v1.16 and Eastern-Mediterranean v0.17: AnthracoForm v1.15 / v0.16 (https://doi.org/10.5281/zenodo.25489891) with the map of the taxon and the data folder. New in it: a start screen (data, protocol, photos; skipped when AnthracoForm is opened on a site from the tab DETERMINATIONS), an editable protocol (the AnthracoForm protocol by default and up to three custom ones: sieves and fractions, channels, steps of the saturation curves, stop rule, required fields), the column `protocol` (last of `<SITE>_determinations.csv`, 225 columns), the protocol of a file asked at opening, the stop rule beside the curves, the protocol in the reports, a folder of reference photos (🖼) and one of charcoal photos (📷) that can be connected wherever they are
+- Files of determinations written by earlier versions (224 columns) open as before; the column is added when they are saved again
+
+### Notes
+- The FLOAT form (`FLOAT/FLOAT.html`, v0.9) is unchanged: it reads the determinations by column name, and the tables of finds, the tab DETERMINATIONS and *hc seen* of STATUS give the same result with 224 or 225 columns
+
 ## [v0.9] - 2026-12-18
 
 First public version.
